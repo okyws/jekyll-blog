@@ -1,7 +1,5 @@
-{% assign sorted_posts = paginator.posts | sort: 'date' | reverse %}
-
 <div>
-  {% for post in sorted_posts %}
+  {% for post in site.posts %}
   <div style="margin-bottom: 20px; padding: 10px 0">
     <h1>
       <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
