@@ -1,4 +1,5 @@
 title: OkyWS
+logo: "/assets/files/favicon.png"
 description: OkyWS Blog
 baseurl: "/jekyll-blog"
 url: "https://okyws.github.io"
