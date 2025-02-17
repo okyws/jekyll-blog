@@ -4,13 +4,17 @@
   <div class="card m-2" style="width: 18rem">
     <img
       class="card-img-top"
-      src="{{ project.image }}"
-      alt="{{ project.title }}"
+      src="{{ project.image | prepend: site.baseurl }}"
+      alt="{{ project.title | prepend: site.baseurl }}"
     />
     <div class="card-body">
       <h5 class="card-title">{{ project.title }}</h5>
       <p class="card-text">{{ project.excerpt.slice(0, 20) }}</p>
-      <a href="{{ project.url }}" class="btn btn-primary">Read More</a>
+      <a
+        href="{{ project.url | prepend: site.baseurl }}"
+        class="btn btn-primary"
+        >Read More</a
+      >
     </div>
   </div>
   {% endfor %}

@@ -11,6 +11,15 @@
     --color-button: var(--oc-gray-7);
   }
 
+  html[data-theme="dark"] .card,
+  .card {
+    background-color: var(--oc-gray-8) !important;
+    color: var(--oc-gray-3);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  html,
   html[data-theme="light"] {
     --color-background: var(--oc-gray-1);
     --color-text: var(--oc-gray-8);
@@ -20,6 +29,12 @@
     --color-mark: var(--oc-yellow-3);
     --color-border: var(--oc-gray-4);
     --color-button: var(--oc-gray-6);
+  }
+
+  html[data-theme="light"] .card,
+  .card {
+    background-color: var(--oc-gray-1) !important;
+    color: var(--oc-gray-8);
   }
 }
 

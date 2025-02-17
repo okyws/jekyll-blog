@@ -6,9 +6,9 @@ The main aesthetic feature of the theme is the use of [particles.js](https://vin
 
 Light and dark modes are available. The theme initializes based on system preferences and stores the user's preference for the duration of the session.
 
-See the [demo](https://piazzai.github.io/cvless) to get a better sense of what the theme looks like.
+See the [preview](https://okyws.github.io/jekyll-blog) to get a better sense of what the theme looks like.
 
-![](https://github.com/piazzai/cvless/blob/master/screenshot.png)
+![](https://github.com/okyws/jekyll-blog/blob/main/assets/files/okyws.github.io.jpeg)
 
 ## Installation
 
@@ -63,8 +63,8 @@ In addition to these files, you can customize favicons in the `assets` folder. F
 
 The `demo` folder includes a `docker-compose.yml` file that allows you to quickly setup a container running Jekyll. If you don't already have Docker and Docker Compose installed, you can install them using the following guides:
 
-* [Docker](https://docs.docker.com/get-docker/)
-* [Docker Compose](https://docs.docker.com/compose/install/)
+- [Docker](https://docs.docker.com/get-docker/)
+- [Docker Compose](https://docs.docker.com/compose/install/)
 
 To start the container simply run:
 
@@ -82,13 +82,13 @@ docker run -p 4000:4000 -v $(pwd):/site bretfisher/jekyll-serve
 
 The theme draws in one way or another from the following projects:
 
--   [Bootstrap](https://getbootstrap.com/)
--   [Hack](https://sourcefoundry.org/hack/)
--   [Iconoir](https://iconoir.com/)
--   [Open Color](https://yeun.github.io/open-color/)
--   [Particles.js](https://vincentgarreau.com/particles.js/)
--   [Piazzolla](https://piazzolla.huertatipografica.com/)
--   [Poole](https://getpoole.com/)
+- [Bootstrap](https://getbootstrap.com/)
+- [Hack](https://sourcefoundry.org/hack/)
+- [Iconoir](https://iconoir.com/)
+- [Open Color](https://yeun.github.io/open-color/)
+- [Particles.js](https://vincentgarreau.com/particles.js/)
+- [Piazzolla](https://piazzolla.huertatipografica.com/)
+- [Poole](https://getpoole.com/)
 
 ## Bugs
 
