@@ -1,0 +1,17 @@
+<h2 class="text-center mb-4">My Projects</h2>
+<div class="row">
+  {% for project in site.projects %}
+  <div class="card m-2" style="width: 18rem">
+    <img
+      class="card-img-top"
+      src="{{ project.image }}"
+      alt="{{ project.title }}"
+    />
+    <div class="card-body">
+      <h5 class="card-title">{{ project.title }}</h5>
+      <p class="card-text">{{ project.excerpt.slice(0, 20) }}</p>
+      <a href="{{ project.url }}" class="btn btn-primary">Read More</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>

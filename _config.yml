@@ -1,0 +1,54 @@
+title: OkyWS
+description: OkyWS Blog
+baseurl: ""
+url: http://localhost:4000
+
+collections:
+  projects:
+    output: true
+
+pagination:
+  enabled: true
+  paginate: 10
+  paginate_path: "/page:num/"
+
+theme: cvless
+
+# site settings
+taglong: Hi, I'm Oky Wahyu Setyaji working as a Web Developer in Bandung, Indonesia
+tagshort: Blog
+
+# author settings
+author:
+  name: Oky Wahyu Setyaji
+  email: okywahyu1@gmail.com
+photo: assets/files/oky.png
+address: Bandung, Indonesia
+phone: +62 895329921351
+
+# profile links
+profile:
+  facebook: https://www.facebook.com/okyws
+  linkedin: https://www.linkedin.com/in/okyws
+  medium: https://medium.com/@okyws
+  github: https://github.com/okyws
+  gitlab: https://gitlab.com/okyws
+
+# build settings
+permalink: pretty
+exclude:
+  - LICENSE
+  - README.md
+  - Gemfile
+  - vendor/
+  - docker-compose.yml
+
+plugins:
+  - jekyll-feed
+  - jekyll-gist
+  - jekyll-paginate-v2
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+sass:
+  sourcemap: never
