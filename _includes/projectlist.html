@@ -9,7 +9,7 @@
     />
     <div class="card-body">
       <h5 class="card-title">{{ project.title }}</h5>
-      <p class="card-text">{{ project.excerpt.slice(0, 20) }}</p>
+      <p class="card-text">{{ project.excerpt | truncatewords: 20 }}</p>
       <a
         href="{{ project.url | prepend: site.baseurl }}"
         class="btn btn-primary"
