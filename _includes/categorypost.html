@@ -1,0 +1,18 @@
+<div class="posts-by-category">
+  {% for category in site.categories %} {% assign category_name = category[0] %}
+  <div id="{{ category_name | slugify }}" class="category-section">
+    <h2># {{ category_name }}</h2>
+    <ul>
+      {% for post in site.categories[category_name] %}
+      <li>
+        <h4><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h4>
+        <time datetime="{{ post.date | date_to_xmlschema }}" class="post-date">
+          {{ post.date | date: "%B %e, %Y" }}
+        </time>
+        <p class="lead">{{ post.lead | truncatewords: 20 }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</div>

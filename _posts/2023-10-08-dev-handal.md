@@ -2,6 +2,8 @@
 layout: post
 title: Program DevHandal
 lead: Pengalaman Mengikuti Program DevHandal.
+categories: [Technology, Programming]
+tags: [Web Development]
 ---
 
 ![Program DevHandal](https://miro.medium.com/v2/resize:fit:720/format:webp/1*yK1-iEBRkjcKM7LN_GaQcQ.png)
