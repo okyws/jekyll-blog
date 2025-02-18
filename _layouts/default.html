@@ -2,7 +2,7 @@
 <html lang="en">
   {% include head.html %}
 
-  <body>
+  <body class="top">
     <nav class="navbar navbar-dark bg-dark" style="z-index: 999">
       <div class="container">
         <a class="navbar-brand" href="{{ site.baseurl }}/">
@@ -64,6 +64,7 @@
         <div class="col col-sm-10 col-md-8 col-lg-6">{{ content }}</div>
       </div>
     </div>
+
     <script src="{{ '/assets/js/bootstrap.min.js' | prepend: site.baseurl }}"></script>
     {% if page.title != "404" %}
     <script src="{{ '/assets/js/darkmode.js' | prepend: site.baseurl }}"></script>
@@ -71,5 +72,36 @@
     <script src="{{ '/assets/js/particles.min.js' | prepend: site.baseurl }}"></script>
     <script src="{{ '/assets/js/main.js' | prepend: site.baseurl }}"></script>
     {% endif %}
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var scrollButton = document.querySelector(".scroll-to-top");
+        var scrollButton2 = document.querySelector(".to-top");
+
+        window.onscroll = function () {
+          var scrollButton = document.querySelector(".to-top");
+          if (
+            document.body.scrollTop > 100 ||
+            document.documentElement.scrollTop > 100
+          ) {
+            scrollButton.classList.add("show"); // Show the button
+          } else {
+            scrollButton.classList.remove("show"); // Hide the button
+          }
+        };
+
+        if (scrollButton) {
+          scrollButton.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+
+        if (scrollButton2) {
+          scrollButton2.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+      });
+    </script>
   </body>
 </html>

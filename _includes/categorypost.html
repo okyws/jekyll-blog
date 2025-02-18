@@ -9,7 +9,13 @@
         <time datetime="{{ post.date | date_to_xmlschema }}" class="post-date">
           {{ post.date | date: "%B %e, %Y" }}
         </time>
-        <p class="lead">{{ post.lead | truncatewords: 20 }}</p>
+        <p class="lead">
+          {{ post.lead | truncatewords: 20 }} {% if forloop.last %}
+          <a href="#top" class="scroll-to-top-link text-primary d-inline">
+            ......<i class="bi bi-arrow-up-circle"></i>
+          </a>
+          {% endif %}
+        </p>
       </li>
       {% endfor %}
     </ul>

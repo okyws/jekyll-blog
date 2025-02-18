@@ -118,3 +118,15 @@ table.table {
   padding-left: 0;
   padding-right: 0;
 }
+
+.to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: none;
+}
+
+.to-top.show {
+  display: block; /* Show when needed */
+}
