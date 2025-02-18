@@ -14,5 +14,26 @@ layout: default
     <p class="lead">{{ page.lead }}</p>
     {{ content }}
   </main>
+
+  <div class="post-navigation d-flex justify-content-between my-4">
+    {% if page.previous %}
+    <a
+      href="{{ page.previous.url | prepend: site.baseurl }}"
+      class="btn btn-outline-primary d-flex align-items-center"
+    >
+      <i class="bi bi-arrow-left-circle me-2"></i> Previous Post: {{
+      page.previous.title }}
+    </a>
+    {% endif %} {% if page.next %}
+    <a
+      href="{{ page.next.url | prepend: site.baseurl }}"
+      class="btn btn-outline-primary d-flex align-items-center"
+    >
+      Next Post: {{ page.next.title }}
+      <i class="bi bi-arrow-right-circle ms-2"></i>
+    </a>
+    {% endif %}
+  </div>
+
   {% include footer.html %}
 </article>
