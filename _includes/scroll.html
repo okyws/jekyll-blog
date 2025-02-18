@@ -1,0 +1,30 @@
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var scrollButton = document.querySelector(".scroll-to-top");
+    var scrollButton2 = document.querySelector(".to-top");
+
+    window.onscroll = function () {
+      var scrollButton = document.querySelector(".to-top");
+      if (
+        document.body.scrollTop > 100 ||
+        document.documentElement.scrollTop > 100
+      ) {
+        scrollButton.classList.add("show"); // Show the button
+      } else {
+        scrollButton.classList.remove("show"); // Hide the button
+      }
+    };
+
+    if (scrollButton) {
+      scrollButton.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    if (scrollButton2) {
+      scrollButton2.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  });
+</script>
