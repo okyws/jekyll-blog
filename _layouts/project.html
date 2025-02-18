@@ -3,62 +3,9 @@
   {% include head.html %}
 
   <body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-dark bg-dark" style="z-index: 999">
-      <div class="container">
-        <a class="navbar-brand" href="{{ site.baseurl }}/">
-          <img
-            src="{{ site.logo | prepend: site.baseurl }}"
-            alt="{{ site.title }}"
-            class="navbar-logo"
-          />
-        </a>
-
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="{{ site.baseurl }}/">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ site.baseurl }}/posts/">Posts</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ site.baseurl }}/projects/">
-                Projects
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ site.baseurl }}/cv">CV</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="{{ site.baseurl }}/contact">Contact</a>
-            </li>
-            <li class="nav-item">
-              <a
-                class="nav-link"
-                id="theme-toggle"
-                class="toggle-icon"
-                onclick="modeSwitcher()"
-                >Switch
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </nav>
-
-    {% if page.title == "Home" %}{% include particles-home.html %}{% endif %} {%
-    if page.title == "404" %}{% include particles-404.html %}{% endif %}
+    {% include navbar.html %} {% if page.title == "Home" %}{% include
+    particles-home.html %}{% endif %} {% if page.title == "404" %}{% include
+    particles-404.html %}{% endif %}
 
     <section class="container">{{ content }}</section>
     <script src="{{ '/assets/js/bootstrap.min.js' | prepend: site.baseurl }}"></script>
