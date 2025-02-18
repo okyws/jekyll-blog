@@ -1,5 +1,5 @@
 ---
-layout: test
+layout: project
 title: Projects
 permalink: /projects/
 ---

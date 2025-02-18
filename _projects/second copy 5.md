@@ -1,5 +1,5 @@
 ---
-layout: project
+layout: project_detail
 title: "My Second Project"
 date: 2025-02-17
 description: "A description of my first project."
