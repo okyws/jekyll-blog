@@ -16,6 +16,10 @@
     background-color: var(--oc-gray-8) !important;
     color: var(--oc-gray-3);
   }
+
+  body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
 }
 
 @media (prefers-color-scheme: light) {
@@ -35,6 +39,10 @@
   .card {
     background-color: var(--oc-gray-1) !important;
     color: var(--oc-gray-8);
+  }
+
+  body {
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
@@ -57,12 +65,14 @@
     svg {
       -webkit-transform: scale(2.4);
       transform: scale(2.4);
+      transition: transform 0.3s ease;
     }
   }
 
   .particles-scroll svg {
     -webkit-transform: scale(3.6);
     transform: scale(3.6);
+    transition: transform 0.3s ease;
   }
 }
 

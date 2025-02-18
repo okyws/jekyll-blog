@@ -1,10 +1,10 @@
 :root {
-  --type-serif: "Piazzolla", serif;
-  --type-caps: "Piazzolla SC", serif;
-  --type-mono: "Hack", monospace;
+  --type-serif: "Source Serif Pro", Georgia, Cambria, "Times New Roman", Times, serif;
+  --type-caps: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --type-mono: "Courier Prime", monospace;
   --type-size: 18px;
-  --type-weight: 400;
-  --type-height: 1.4;
+  --type-weight: 300;
+  --type-height: 1.6;
   --type-numeric: oldstyle-nums proportional-nums;
   --color-particles-text: var(--oc-gray-1);
   --color-particles-background: var(--oc-gray-9);
