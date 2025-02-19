@@ -10,7 +10,8 @@
           {{ post.date | date: "%B %e, %Y" }}
         </time>
         <p class="lead">
-          {{ post.lead | truncatewords: 20 }} {% if forloop.last %}
+          {{ post.lead | default: post.title | truncatewords: 20 }} {% if
+          forloop.last %}
           <a href="#top" class="scroll-to-top-link text-primary d-inline">
             ......<i class="bi bi-arrow-up-circle"></i>
           </a>
