@@ -3,21 +3,21 @@
   <a
     class="pagination-item older"
     href="{{ paginator.next_page_path | prepend: site.baseurl }}"
-    >{% include svg/nav-arrow-left.svg %} Older</a
-  >
+    >{% include svg/nav-arrow-left.svg %} Older
+  </a>
   {% else %}
   <span class="pagination-item older"
-    >{% include svg/nav-arrow-left.svg %} Older</span
-  >
+    >{% include svg/nav-arrow-left.svg %} Older
+  </span>
   {% endif %} {% if paginator.previous_page %}
   <a
     class="pagination-item newer"
     href="{{ paginator.previous_page_path | prepend: site.baseurl }}"
-    >Newer {% include svg/nav-arrow-right.svg %}</a
-  >
+    >Newer {% include svg/nav-arrow-right.svg %}
+  </a>
   {% else %}
   <span class="pagination-item newer"
-    >Newer {% include svg/nav-arrow-right.svg %}</span
-  >
+    >Newer {% include svg/nav-arrow-right.svg %}
+  </span>
   {% endif %}
 </div>
