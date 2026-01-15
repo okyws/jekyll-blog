@@ -1,0 +1,12 @@
+<div class="col">
+    <div class="card card-modern h-100">
+        {% if project.image %}
+        <img src="{{ project.image }}" class="card-img-top" alt="{{ project.title }}">
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title">{{ project.title }}</h5>
+            <p class="card-text">{{ project.description | truncate: 120 }}</p>
+            <a href="{{ project.url | prepend: site.baseurl }}" class="btn btn-outline-primary btn-sm rounded-pill">View Details</a>
+        </div>
+    </div>
+</div>

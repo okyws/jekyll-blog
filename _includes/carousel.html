@@ -1,0 +1,111 @@
+{% if page.gallery %}
+<div id="projectCarousel" class="carousel slide modern-carousel mb-4" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    {% for image in page.gallery %}
+    <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="{{ forloop.index0 }}" {% if forloop.first %}class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.index }}"></button>
+    {% endfor %}
+  </div>
+  <div class="carousel-inner shadow-sm rounded-4 overflow-hidden">
+    {% for image in page.gallery %}
+    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+      {% if image contains "http" %}
+      <img src="{{ image }}" class="d-block w-100" alt="Project Image {{ forloop.index }}" style="height: 500px; object-fit: cover; cursor: pointer;" onclick="handleMainClick(event, {{ forloop.index0 }})">
+      {% else %}
+      <img src="{{ image | prepend: site.baseurl }}" class="d-block w-100" alt="Project Image {{ forloop.index }}" style="height: 500px; object-fit: cover; cursor: pointer;" onclick="handleMainClick(event, {{ forloop.index0 }})">
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <!-- Controls removed as per request for "hidden" style, logic moved to image click -->
+</div>
+
+<!-- Fullscreen Modal -->
+<div class="modal fade" id="carouselModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content bg-black">
+      <div class="modal-header border-0 absolute-top-right" style="position: absolute; top: 10px; right: 20px; z-index: 1056;">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body d-flex align-items-center justify-content-center p-0">
+        <div id="modalCarousel" class="carousel slide h-100 w-100" data-bs-ride="false">
+          <div class="carousel-inner h-100 d-flex align-items-center">
+            {% for image in page.gallery %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %} h-100">
+               <div class="d-flex h-100 align-items-center justify-content-center" style="position: relative;">
+                {% if image contains "http" %}
+                <img src="{{ image }}" class="img-fluid" alt="Full Image {{ forloop.index }}" style="max-height: 90vh; max-width: 90vw; object-fit: contain; cursor: pointer;" onclick="handleModalClick(event)">
+                {% else %}
+                <img src="{{ image | prepend: site.baseurl }}" class="img-fluid" alt="Full Image {{ forloop.index }}" style="max-height: 90vh; max-width: 90vw; object-fit: contain; cursor: pointer;" onclick="handleModalClick(event)">
+                {% endif %}
+               </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function handleMainClick(event, index) {
+    const img = event.target;
+    const rect = img.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const width = rect.width;
+    const percent = x / width;
+
+    // Use Bootstrap's carousel instance
+    const carouselEl = document.getElementById('projectCarousel');
+    const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+
+    if (percent < 0.3) {
+      // Left 30% -> Prev
+      carousel.prev();
+    } else if (percent > 0.7) {
+      // Right 30% -> Next
+      carousel.next();
+    } else {
+      // Center 40% -> Open Modal
+      openModal(index);
+    }
+  }
+
+  function handleModalClick(event) {
+    const img = event.target;
+    // For object-fit: contain images, we want the click relative to the rendered image,
+    // but the IMG element might be full width.
+    // However, usually simple rect interaction is enough for user expectation.
+    const rect = img.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const width = rect.width;
+    const percent = x / width;
+
+    const carouselEl = document.getElementById('modalCarousel');
+    const carousel = bootstrap.Carousel.getOrCreateInstance(carouselEl);
+
+    if (percent < 0.3) {
+      carousel.prev();
+    } else if (percent > 0.7) {
+      carousel.next();
+    } else {
+      // Center click in modal - maybe show controls or do nothing?
+      // User said "lakukan buat yang fullscreen juga", implying nav.
+      // Center usually toggles UI, but let's leave it empty or close.
+      // For now, no action on center click in modal.
+    }
+  }
+
+  function openModal(index) {
+    const modalEl = document.getElementById('carouselModal');
+    const modal = new bootstrap.Modal(modalEl);
+
+    // Sync slide
+    const modalCarouselEl = document.getElementById('modalCarousel');
+    const modalCarousel = bootstrap.Carousel.getOrCreateInstance(modalCarouselEl);
+    modalCarousel.to(index);
+
+    modal.show();
+  }
+</script>
+{% endif %}

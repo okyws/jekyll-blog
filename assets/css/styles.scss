@@ -1,0 +1,519 @@
+---
+---
+@import "variables";
+
+/* ==============================================
+   BASE STYLES
+   ============================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+}
+
+/* ==============================================
+   TYPOGRAPHY
+   ============================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: var(--space-4);
+}
+
+h1 { font-size: var(--text-4xl); font-weight: 700; }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+
+p {
+  margin-bottom: var(--space-4);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+strong {
+  color: var(--color-text-strong);
+  font-weight: 600;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.2em 0.4em;
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+/* ==============================================
+   LAYOUT UTILITIES
+   ============================================== */
+.text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--blue-500) 0%, var(--purple-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==============================================
+   NAVBAR ENHANCEMENT
+   ============================================== */
+.navbar {
+  background: var(--navbar-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--navbar-border);
+  transition: all var(--transition-base);
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: var(--color-heading) !important;
+  transition: opacity var(--transition-fast);
+}
+
+.navbar-brand:hover {
+  opacity: 0.8;
+}
+
+.nav-link {
+  color: var(--color-text) !important;
+  font-weight: 500;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-3) !important;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-link) !important;
+  background: var(--color-accent-soft);
+}
+
+.dropdown-menu {
+  background: var(--card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-2);
+}
+
+.dropdown-item {
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
+  transition: all var(--transition-fast);
+}
+
+.dropdown-item:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-link);
+}
+
+/* ==============================================
+   CARDS - MODERN DESIGN (Theme-Aware)
+   ============================================== */
+.card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  box-shadow: var(--card-shadow);
+}
+
+.card:hover {
+  border-color: var(--color-border-hover) !important;
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.card-img-top {
+  transition: transform var(--transition-slow);
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.03);
+}
+
+.card-body {
+  padding: var(--space-5);
+  background: var(--card-bg) !important;
+}
+
+.card-title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-heading) !important;
+  margin-bottom: var(--space-2);
+}
+
+.card-title a {
+  color: var(--color-heading) !important;
+}
+
+.card-title a:hover {
+  color: var(--color-link) !important;
+}
+
+.card-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted) !important;
+  line-height: 1.6;
+}
+
+/* Dark mode specific card overrides */
+html[data-theme="dark"] .card {
+  background: var(--card-bg) !important;
+  border-color: var(--zinc-700) !important;
+}
+
+html[data-theme="dark"] .card-body {
+  background: var(--card-bg) !important;
+}
+
+html[data-theme="dark"] .card-title,
+html[data-theme="dark"] .card-title a {
+  color: var(--zinc-100) !important;
+}
+
+html[data-theme="dark"] .card-text {
+  color: var(--zinc-400) !important;
+}
+
+html[data-theme="dark"] .card:hover {
+  border-color: var(--zinc-600) !important;
+}
+
+/* Card image wrapper - theme aware */
+.card > div:first-child {
+  background: var(--card-bg);
+}
+
+html[data-theme="dark"] .card > div:first-child {
+  background: var(--zinc-900) !important;
+}
+
+/* ==============================================
+   BUTTONS
+   ============================================== */
+.btn {
+  font-weight: 500;
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline-primary {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-outline-primary:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-outline-secondary:hover {
+  background: var(--color-surface);
+  border-color: var(--color-border-hover);
+  color: var(--color-text-strong);
+}
+
+/* ==============================================
+   ARTICLE LIST
+   ============================================== */
+.list-group-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) 0;
+  transition: all var(--transition-fast);
+}
+
+.list-group-item:hover {
+  background: var(--color-accent-soft);
+  margin: 0 calc(var(--space-3) * -1);
+  padding-left: var(--space-3);
+  padding-right: var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* ==============================================
+   POST CONTENT STYLING
+   ============================================== */
+article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  margin: var(--space-6) 0;
+}
+
+article pre {
+  background: var(--zinc-900);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+
+article blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-4);
+  margin: var(--space-6) 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* ==============================================
+   FOOTER
+   ============================================== */
+footer {
+  background-color: var(--footer-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8) 0;
+  margin-top: var(--space-16);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ==============================================
+   SMOOTH SCROLLING & SELECTION
+   ============================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* ==============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================== */
+@media (max-width: 768px) {
+  h1 { font-size: var(--text-2xl); }
+  h2 { font-size: var(--text-xl); }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* ==============================================
+   ANIMATIONS
+   ============================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+/* ==============================================
+   NAVBAR LOGO
+   ============================================== */
+.navbar-logo {
+  height: 32px;
+  width: auto;
+  border-radius: var(--radius-sm);
+}
+
+/* ==============================================
+   FORM INPUTS & PLACEHOLDERS (Added for Fix)
+   ============================================== */
+.form-control {
+  background-color: var(--card-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-md);
+}
+
+.form-control:focus {
+  background-color: var(--card-bg);
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  box-shadow: 0 0 0 0.25rem var(--color-accent-soft);
+}
+
+/* Light Mode Placeholder */
+::placeholder {
+  color: #6c757d !important; /* Bootstrap gray-600 */
+  opacity: 1; /* Firefox */
+}
+
+/* Dark Mode Placeholder */
+html[data-theme="dark"] ::placeholder {
+  color: #a1a1aa !important; /* Zinc-400 */
+  opacity: 1;
+}
+
+html[data-theme="dark"] .form-control {
+  background-color: var(--zinc-900);
+  border-color: var(--zinc-700);
+  color: var(--zinc-200);
+}
+
+html[data-theme="dark"] .form-control:focus {
+  background-color: var(--zinc-900);
+  border-color: var(--blue-500);
+  color: var(--zinc-100);
+}
+
+/* ==============================================
+   RESPONSIVE HERO SPACERS (Viewport Centered)
+   ============================================== */
+.hero-spacers {
+  min-height: calc(100vh - 110px); /* Full viewport minus navbar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==============================================
+   RESPONSIVE TYPOGRAPHY
+   ============================================== */
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+  }
+}
+
+#about {
+  scroll-margin-top: 100px;
+}
+
+/* ==============================================
+   ALTERNATING SECTION BACKGROUNDS
+   ============================================== */
+.section-alt {
+  background-color: var(--section-alt-bg);
+}
+
+/* Base styles for footer links inside the themed footer */
+footer a {
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+footer a:hover {
+  color: var(--color-accent);
+}
+
+/* ==============================================
+   MODERN CAROUSEL STYLES
+   ============================================== */
+.modern-carousel .carousel-inner {
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+
+.glass-control {
+  display: none !important;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  display: none !important;
+}
+
+.modern-carousel .carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 4px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  transition: all var(--transition-fast);
+}
+
+.modern-carousel .carousel-indicators button.active {
+  background-color: #fff;
+  transform: scale(1.2);
+}
+
+/* ==============================================
+   FULLSCREEN MODAL UTILITIES
+   ============================================== */
+.bg-black {
+  background-color: #000 !important;
+}
+
+.modal-fullscreen .modal-content {
+  background-color: rgba(0, 0, 0, 0.95) !important;
+  border: none;
+}
+
+.modal-backdrop.show {
+  opacity: 0.9;
+}
