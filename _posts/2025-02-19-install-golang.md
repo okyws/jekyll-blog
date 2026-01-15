@@ -16,7 +16,10 @@ tags: [Web Development]
 
 **Mise** adalah alat manajemen versi yang dirancang untuk memudahkan instalasi dan pengelolaan berbagai perangkat lunak dan bahasa pemrograman. Dengan Mise, pengelolaan berbagai versi perangkat lunak dan bahasa pemrograman menjadi lebih sederhana dan bebas dari konflik. Mise memungkinkan pengguna untuk menginstal, mengelola, dan beralih antara versi perangkat lunak yang berbeda dengan mudah. Alat ini mendukung berbagai bahasa pemrograman dan perangkat lunak populer, termasuk **Go**, **Node.js**, **Python**, dan banyak lainnya.
 
-![Mise](https://raw.githubusercontent.com/jdx/mise/main/docs/demo.gif)
+<video width="100%" height="auto" autoplay loop muted playsinline style="border-radius: 8px; margin: 20px 0;">
+  <source src="https://mise.jdx.dev/assets/demo.BP9cL2Fi.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 Sebelum memulai, pastikan Mise sudah terinstal di sistem. Jika Mise belum terpasang, Anda dapat mengunduhnya melalui [link berikut ini](https://mise.jdx.dev/getting-started.html) dan ikuti petunjuk instalasi sesuai dengan sistem operasi yang digunakan.
 

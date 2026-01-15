@@ -2,23 +2,73 @@
 <html lang="en">
   {% include head.html %}
 
-  <body>
+  <body class="d-flex flex-column min-vh-100">
     {% include navbar.html %} {% if page.title == "Home" %}{% include
     particles-home.html %}{% endif %} {% if page.title == "404" %}{% include
     particles-404.html %}{% endif %}
 
-    <div class="container-fluid">
+    <div class="container-fluid flex-grow-1">
       <div class="row">
         <div class="col-md-2 sidebar">
           <h3>Categories</h3>
-          <ul>
+          <div class="mb-3">
+            <input type="text" id="categorySearch" class="form-control" placeholder="Search...">
+          </div>
+          <ul id="categoryList" class="list-unstyled">
             {% for category in site.categories %} {% assign category_name =
             category[0] %}
-            <li>
+            <li class="category-item">
               <a href="#{{ category_name | slugify }}">{{ category_name }}</a>
             </li>
             {% endfor %}
           </ul>
+
+          <script>
+            document.getElementById('categorySearch').addEventListener('keyup', function() {
+              var input = document.getElementById('categorySearch');
+              var filter = input.value.toUpperCase();
+
+              // Sidebar Filter
+              var ul = document.getElementById('categoryList');
+              var li = ul.getElementsByTagName('li');
+              for (var i = 0; i < li.length; i++) {
+                var a = li[i].getElementsByTagName("a")[0];
+                var txtValue = a.textContent || a.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                  li[i].style.display = "";
+                } else {
+                  li[i].style.display = "none";
+                }
+              }
+
+              // Content Filter
+              var sections = document.querySelectorAll('.category-section');
+              sections.forEach(function(section) {
+                var sectionHeader = section.querySelector('h2');
+                var sectionTitle = sectionHeader ? sectionHeader.innerText : "";
+                var isCategoryMatch = sectionTitle.toUpperCase().indexOf(filter) > -1;
+
+                var posts = section.querySelectorAll('li');
+                var hasVisiblePost = false;
+
+                posts.forEach(function(post) {
+                   var titleEl = post.querySelector('h4 a');
+                   var title = titleEl ? titleEl.innerText : "";
+
+                   // Show if Category matches OR Title matches
+                   if (isCategoryMatch || title.toUpperCase().indexOf(filter) > -1) {
+                     post.style.display = "";
+                     hasVisiblePost = true;
+                   } else {
+                     post.style.display = "none";
+                   }
+                });
+
+                // Show section header if matched or has visible posts
+                section.style.display = (hasVisiblePost || isCategoryMatch) ? "" : "none";
+              });
+            });
+          </script>
         </div>
 
         <div class="col-md-10 content-area">
@@ -30,6 +80,8 @@
         </div>
       </div>
     </div>
+
+    {% include footer.html %}
 
     <script src="{{ '/assets/js/bootstrap.min.js' | prepend: site.baseurl }}"></script>
     {% if page.title != "404" %}
